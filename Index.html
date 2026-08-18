@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latihan Nombor 1-10 | ใบงานเติมคำ ตัวเลข</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF6EC;
+    --ink:#1E2A28;
+    --teal:#0F5257;
+    --teal-deep:#0A3A3E;
+    --gold:#C89B3C;
+    --gold-light:#E9D9AC;
+    --terracotta:#B4552F;
+    --green:#2E7D4F;
+    --green-bg:#E4F3E9;
+    --red:#B4392F;
+    --red-bg:#FBE9E6;
+    --amber:#B7841E;
+    --amber-bg:#FBF1DC;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(15,82,87,0.07) 1px, transparent 0);
+    background-size:22px 22px;
+    color:var(--ink);
+    font-family:'Noto Sans Thai', sans-serif;
+    padding:0 0 60px;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px;}
+
+  header{
+    background:var(--teal-deep);
+    color:var(--paper);
+    padding:38px 20px 84px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  header::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image: repeating-linear-gradient(45deg, rgba(200,155,60,0.08) 0 2px, transparent 2px 18px);
+    pointer-events:none;
+  }
+  header .eyebrow{
+    letter-spacing:.14em; text-transform:uppercase; font-size:.72rem;
+    color:var(--gold-light); font-weight:600; margin-bottom:10px;
+  }
+  header h1{
+    font-family:'Fraunces', serif; font-weight:700;
+    font-size:clamp(1.9rem, 5vw, 2.7rem);
+    margin:0 0 6px;
+  }
+  header p{margin:0; color:#CFE3E1; font-size:.95rem;}
+
+  /* Abacus progress tracker */
+  .abacus{
+    max-width:560px; margin:26px auto -60px; position:relative; z-index:2;
+    background:var(--paper);
+    border:1px solid #E3D9BE;
+    border-radius:var(--radius);
+    box-shadow:0 10px 30px rgba(10,58,62,0.25);
+    padding:16px 18px;
+  }
+  .abacus-rail{
+    position:relative;
+    height:38px;
+    border-top:3px solid #8C6A2B;
+    border-bottom:3px solid #8C6A2B;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 6px;
+  }
+  .bead{
+    width:26px;height:26px;border-radius:50%;
+    background:#E4DCC7;
+    border:2px solid #C9BC98;
+    transition:transform .35s ease, background .35s ease, border-color .35s ease, box-shadow .35s ease;
+  }
+  .bead.done{
+    background:var(--gold);
+    border-color:#9C7420;
+    transform:translateY(-9px);
+    box-shadow:0 4px 8px rgba(140,106,43,.35);
+  }
+  .abacus-label{
+    display:flex; justify-content:space-between; margin-top:8px;
+    font-size:.8rem; color:var(--teal-deep); font-weight:600;
+  }
+
+  main{margin-top:70px;}
+
+  .intro{
+    background:#fff; border:1px solid #E3D9BE; border-radius:var(--radius);
+    padding:16px 20px; margin-bottom:26px; font-size:.92rem; line-height:1.6;
+  }
+  .intro b{color:var(--teal-deep);}
+
+  .card{
+    background:#fff;
+    border:1px solid #E3D9BE;
+    border-radius:var(--radius);
+    padding:20px 22px;
+    margin-bottom:16px;
+    transition:border-color .25s ease, box-shadow .25s ease;
+  }
+  .card.correct{border-color:var(--green); box-shadow:0 0 0 2px rgba(46,125,79,0.12);}
+  .card.wrong{border-color:var(--red);}
+
+  .q-top{display:flex; align-items:center; gap:16px;}
+  .q-num{
+    font-family:'Fraunces', serif; font-weight:700; font-size:2.6rem;
+    color:var(--terracotta); min-width:56px; text-align:center;
+  }
+  .q-body{flex:1;}
+  .q-label{font-size:.82rem; color:#6B5D3E; margin-bottom:6px;}
+
+  .answer-row{display:flex; gap:10px; flex-wrap:wrap;}
+  input[type=text]{
+    flex:1; min-width:160px;
+    font-family:'Fraunces', serif; font-size:1.1rem;
+    padding:10px 14px;
+    border:2px solid #D8CCA9;
+    border-radius:10px;
+    background:var(--paper);
+    color:var(--ink);
+    outline:none;
+  }
+  input[type=text]:focus{border-color:var(--teal);}
+  input[disabled]{opacity:.75;}
+
+  button{
+    font-family:'Noto Sans Thai', sans-serif; font-weight:600; font-size:.88rem;
+    border:none; border-radius:10px; padding:10px 18px; cursor:pointer;
+    transition:transform .15s ease, background .2s ease;
+  }
+  button:active{transform:scale(0.97);}
+  .btn-check{background:var(--teal); color:#fff;}
+  .btn-check:hover{background:var(--teal-deep);}
+  .btn-check:disabled{background:#B7C7C6; cursor:default;}
+  .btn-hint{background:var(--gold-light); color:#5C4413;}
+  .btn-hint:hover{background:#DFC98A;}
+
+  .feedback{
+    margin-top:12px; padding:10px 14px; border-radius:10px;
+    font-size:.9rem; line-height:1.5; display:none;
+  }
+  .feedback.show{display:block;}
+  .feedback.correct{background:var(--green-bg); color:var(--green);}
+  .feedback.wrong{background:var(--red-bg); color:var(--red);}
+
+  .hint{
+    margin-top:10px; padding:10px 14px; border-radius:10px;
+    background:var(--amber-bg); color:var(--amber); font-size:.85rem;
+    display:none; line-height:1.5;
+  }
+  .hint.show{display:block;}
+
+  .summary{
+    margin-top:8px;
+    background:var(--teal-deep); color:var(--paper);
+    border-radius:var(--radius);
+    padding:26px 22px;
+    text-align:center;
+    display:none;
+  }
+  .summary.show{display:block;}
+  .summary h2{font-family:'Fraunces', serif; margin:0 0 8px; font-size:1.6rem; color:var(--gold-light);}
+  .summary p{margin:0 0 16px; font-size:.95rem;}
+  .btn-reset{background:var(--gold); color:#3A2A08;}
+  .btn-reset:hover{background:#D8AD4D;}
+
+  .score-badge{
+    display:inline-block; margin-top:6px; font-size:.85rem;
+    background:rgba(255,255,255,0.12); padding:4px 12px; border-radius:20px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">TAJUK · หัวข้อ</div>
+  <h1>Nombor 1–10</h1>
+  <p>Latihan Isi Tempat Kosong · แบบฝึกหัดเติมคำ ตัวเลขภาษามลายู</p>
+</header>
+
+<div class="wrap">
+  <div class="abacus">
+    <div class="abacus-rail" id="abacusRail"></div>
+    <div class="abacus-label">
+      <span>1</span><span id="scoreLabel">0/10 ตอบถูก</span><span>10</span>
+    </div>
+  </div>
+
+  <main>
+    <div class="intro">
+      <b>คำชี้แจง</b>
+      <ol style="margin:8px 0 0; padding-left:20px;">
+        <li>อ่านตัวเลขที่กำหนดให้ในแต่ละข้อ (ตัวเลขสีส้มด้านซ้าย)</li>
+        <li>พิมพ์คำศัพท์ภาษามลายู (Bahasa Melayu) ของตัวเลขนั้นลงในช่องว่าง เช่น เลข 1 ให้พิมพ์ <b>satu</b></li>
+        <li>กดปุ่ม <b>Semak ✓</b> เพื่อตรวจคำตอบ หรือกด Enter บนคีย์บอร์ดก็ได้</li>
+        <li>ระบบจะแจ้งผลด้วยสี — 🟢 เขียว = ตอบถูก, 🔴 แดง = ยังไม่ถูก (ตอบใหม่ได้จนกว่าจะถูก), 🟡 เหลือง = ยังไม่ได้พิมพ์คำตอบ</li>
+        <li>หากตอบผิดหรือไม่แน่ใจ กดปุ่ม <b>💡 คำใบ้</b> เพื่อดูเคล็ดลับช่วยจำของคำนั้น</li>
+        <li>เมื่อตอบถูก ลูกคิด (abacus) ด้านบนจะเลื่อนเม็ดสีทองขึ้น 1 เม็ด และคะแนนจะอัปเดตอัตโนมัติ</li>
+        <li>ตอบให้ถูกครบทั้ง 10 ข้อ เพื่อรับข้อความ "🎉 Tahniah!" และดูคะแนนสรุป</li>
+        <li>หากต้องการทำแบบฝึกหัดใหม่ กดปุ่ม <b>Cuba Lagi ↺</b> ที่จะปรากฏหลังทำครบ</li>
+      </ol>
+    </div>
+
+    <div id="questions"></div>
+
+    <div class="summary" id="summary">
+      <h2 id="summaryTitle">🎉 Tahniah!</h2>
+      <p id="summaryText">Semua jawapan betul! คุณตอบถูกครบทั้ง 10 ข้อแล้ว</p>
+      <div class="score-badge" id="finalScore"></div><br><br>
+      <button class="btn-reset" onclick="resetAll()">Cuba Lagi ↺ (ทำใหม่)</button>
+    </div>
+  </main>
+</div>
+
+<script>
+const data = [
+  {n:1, word:"satu", th:"หนึ่ง", hint:"คำสั้นสุด ขึ้นต้นด้วย 'sa-' เหมือน 'sa-tu' แปลว่าหนึ่งหน่วยเดียว"},
+  {n:2, word:"dua", th:"สอง", hint:"ออกเสียงคล้าย 'ดัว' — จำง่ายเพราะสั้นและมี 2 พยางค์เท่านั้น"},
+  {n:3, word:"tiga", th:"สาม", hint:"ขึ้นต้น 'ti-' ลงท้าย '-ga' ลองนึกภาพขาตั้งกล้อง 3 ขา (tiga = สาม = ขาตั้งกล้อง)"},
+  {n:4, word:"empat", th:"สี่", hint:"จำจากคำว่า 'em-pat' ใกล้เคียงกับคำว่า 'apart' ที่มี 4 ตัวอักษรลงท้าย"},
+  {n:5, word:"lima", th:"ห้า", hint:"lima แปลว่าห้าเหมือนเมืองหลวงเปรู (Lima) — 5 นิ้วมือพอดี"},
+  {n:6, word:"enam", th:"หก", hint:"enam ฟังดูคล้าย 'e-nam' นับต่อจาก lima (5) มาอีกหนึ่งคือ enam (6)"},
+  {n:7, word:"tujuh", th:"เจ็ด", hint:"tujuh ออกเสียง 'ตู-จู' มี 2 พยางค์ยาวกว่าคำอื่น ๆ ในช่วงนี้"},
+  {n:8, word:"lapan", th:"แปด", hint:"lapan ใกล้เคียงเสียง 'ลา-ปัน' ลงท้ายด้วย -an เหมือน sembilan"},
+  {n:9, word:"sembilan", th:"เก้า", hint:"คำยาวที่สุดในชุดนี้ ลงท้าย -bilan เหมือนพยางค์ท้ายของ lapan (-pan)"},
+  {n:10, word:"sepuluh", th:"สิบ", hint:"ขึ้นต้นด้วย 'se-' เหมือน satu (1) เพราะ 10 = สิบหน่วยแรกครบรอบ"},
+];
+
+let correctCount = 0;
+const answered = new Array(data.length).fill(false);
+
+function norm(s){ return s.trim().toLowerCase(); }
+
+function buildAbacus(){
+  const rail = document.getElementById('abacusRail');
+  rail.innerHTML = '';
+  data.forEach((_, i)=>{
+    const b = document.createElement('div');
+    b.className = 'bead';
+    b.id = 'bead'+i;
+    rail.appendChild(b);
+  });
+}
+
+function buildQuestions(){
+  const container = document.getElementById('questions');
+  container.innerHTML = '';
+  data.forEach((q, i)=>{
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.id = 'card'+i;
+    card.innerHTML = `
+      <div class="q-top">
+        <div class="q-num">${q.n}</div>
+        <div class="q-body">
+          <div class="q-label">ข้อ ${i+1} · เขียนคำศัพท์ Bahasa Melayu</div>
+          <div class="answer-row">
+            <input type="text" id="input${i}" placeholder="พิมพ์คำตอบที่นี่..." autocomplete="off">
+            <button class="btn-check" id="check${i}" onclick="checkAnswer(${i})">Semak ✓</button>
+            <button class="btn-hint" onclick="toggleHint(${i})">💡 คำใบ้</button>
+          </div>
+          <div class="feedback" id="feedback${i}"></div>
+          <div class="hint" id="hint${i}">💡 ${q.hint}</div>
+        </div>
+      </div>
+    `;
+    container.appendChild(card);
+    document.getElementById('input'+i).addEventListener('keydown', e=>{
+      if(e.key === 'Enter'){ checkAnswer(i); }
+    });
+  });
+}
+
+function toggleHint(i){
+  document.getElementById('hint'+i).classList.toggle('show');
+}
+
+function checkAnswer(i){
+  if(answered[i]) return;
+  const input = document.getElementById('input'+i);
+  const val = norm(input.value);
+  const card = document.getElementById('card'+i);
+  const fb = document.getElementById('feedback'+i);
+  const q = data[i];
+
+  if(val === ''){
+    fb.className = 'feedback wrong show';
+    fb.textContent = '🟡 Cuba lagi! กรุณาพิมพ์คำตอบก่อนกด Semak';
+    return;
+  }
+
+  if(val === q.word){
+    answered[i] = true;
+    correctCount++;
+    card.classList.add('correct');
+    card.classList.remove('wrong');
+    fb.className = 'feedback correct show';
+    fb.textContent = `🟢 Betul! ${q.n} = "${q.word}" (${q.th}) — ถูกต้อง!`;
+    input.disabled = true;
+    document.getElementById('check'+i).disabled = true;
+    document.getElementById('bead'+i).classList.add('done');
+    updateScore();
+    if(correctCount === data.length){ showSummary(); }
+  } else {
+    card.classList.add('wrong');
+    fb.className = 'feedback wrong show';
+    fb.textContent = `🔴 Belum tepat. "${input.value}" ยังไม่ใช่คำที่ตรงกับเลข ${q.n} — ลองพิจารณาคำใบ้ด้านล่างแล้วลองใหม่อีกครั้ง`;
+  }
+}
+
+function updateScore(){
+  document.getElementById('scoreLabel').textContent = `${correctCount}/10 ตอบถูก`;
+}
+
+function showSummary(){
+  document.getElementById('finalScore').textContent = `คะแนน: ${correctCount}/10`;
+  document.getElementById('summary').classList.add('show');
+  document.getElementById('summary').scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+function resetAll(){
+  correctCount = 0;
+  answered.fill(false);
+  document.getElementById('summary').classList.remove('show');
+  buildAbacus();
+  buildQuestions();
+  updateScore();
+}
+
+buildAbacus();
+buildQuestions();
+</script>
+
+</body>
+</html>
